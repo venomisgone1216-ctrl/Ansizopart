@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="ANSIZOPART — one creator, many worlds, one place. Music, memes, news and learning, connected through a single creator hub." />
+<title>ANSIZOPART — One Creator. Many Worlds.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<noscript><style>.reveal,.fade-up{opacity:1 !important;transform:none !important}.intro-stage{opacity:1 !important;position:relative !important}</style></noscript>
+</head>
+<body>
+
+<canvas id="universe" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ OPENING ANIMATION (plays once on load) ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <span class="pl-particle" id="plParticle"></span>
+  <span class="pl-ring" id="plRing"></span>
+  <img class="pl-logo" id="plLogo" src="logo-7-ansizopart-ig.png" alt="" />
+  <span class="pl-word" id="plWord">ANSIZOPART</span>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<!-- ============ MINIMAL FLOATING NAV ============ -->
+<nav class="nav">
+  <a class="nav-mark" href="#intro" data-cursor="Home"><span class="nav-dot"></span> ANSIZOPART</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">MENU <span></span></button>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay">
+  <div class="menu-links">
+    <a href="#intro" class="menu-link" data-cursor="Go">Home</a>
+    <a href="#universe" class="menu-link" data-cursor="Go">Universe</a>
+    <a href="#instagram" class="menu-link" data-cursor="Go">Instagram</a>
+    <a href="#youtube" class="menu-link" data-cursor="Go">YouTube</a>
+    <a href="#facebook" class="menu-link" data-cursor="Go">Facebook</a>
+    <a href="#worlds" class="menu-link" data-cursor="Go">Worlds</a>
+    <a href="#creator" class="menu-link" data-cursor="Go">Creator</a>
+    <a href="#contact" class="menu-link" data-cursor="Go">Contact</a>
+  </div>
+  <div class="menu-meta"><span>Creator Universe</span><span>Est. 2026</span></div>
+</div>
+
+<main>
+
+  <!-- ============ 1 · CINEMATIC INTRO + IDENTITY (pinned) ============ -->
+  <section class="pin-block intro-pin" id="intro">
+    <div class="pin-inner">
+      <div class="intro-stage" data-stage="mark">
+        <span class="intro-ring"></span>
+      </div>
+      <div class="intro-stage" data-stage="wordmark">
+        <span class="eyebrow">01 / SOCIAL UNIVERSE</span>
+        <h1 class="huge">ANSIZOPART</h1>
+        <p class="lede">Everything I create. One place.</p>
+      </div>
+      <div class="intro-stage" data-stage="identity">
+        <p class="line">ONE CREATOR.</p>
+        <p class="line">MANY WORLDS.</p>
+        <p class="line">ONE PLACE.</p>
+        <p class="sub">Music, memes, news, learning and more — connected through Ansizopart.</p>
+      </div>
+      <span class="scroll-hint">SCROLL TO ENTER ↓</span>
+    </div>
+  </section>
+
+  <!-- ============ 2 · FULL 3D UNIVERSE (labels only, canvas behind) ============ -->
+  <section class="pin-block universe-pin" id="universe-section">
+    <div class="pin-inner">
+      <span class="eyebrow">02 / THE NETWORK</span>
+      <h2 class="display-lg">The universe.</h2>
+      <div class="universe-labels">
+        <span data-node="instagram">Instagram</span>
+        <span data-node="youtube">YouTube</span>
+        <span data-node="facebook">Facebook</span>
+        <span data-node="music">Music</span>
+      </div>
+      <p class="sub center">Every world orbits the same center. Scroll to travel between them.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 · INSTAGRAM WORLD ============ -->
+  <section class="world-section" id="instagram">
+    <div class="world-head reveal">
+      <span class="eyebrow">03 / INSTAGRAM WORLD</span>
+      <h2 class="display-lg">INSTAGRAM</h2>
+      <p class="sub">Five pages. One network.</p>
+    </div>
+    <div class="orbit-arc">
+      <a class="world-card reveal" style="--i:0" href="https://www.instagram.com/exploretopmusics/" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="wc-logo"><img src="logo-1-exploretopmusics-ig.png" alt="Explore Top Musics logo" loading="lazy"></span>
+        <b>ExploreTopMusics</b>
+        <p>Discover music you didn't expect.</p>
+        <span class="wc-arrow">↗</span>
+      </a>
+      <a class="world-card reveal" style="--i:1" href="https://www.instagram.com/findunexpectedsongs/" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="wc-logo"><img src="logo-2-findunexpectedsongs-ig.png" alt="Find Unexpected Songs logo" loading="lazy"></span>
+        <b>FindUnexpectedSongs</b>
+        <p>Unexpected songs worth putting on repeat.</p>
+        <span class="wc-arrow">↗</span>
+      </a>
+      <a class="world-card reveal" style="--i:2" href="https://www.instagram.com/topmemeverse/" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="wc-logo"><img src="logo-3-topmemeverse-ig.png" alt="Top Meme Verse logo" loading="lazy"></span>
+        <b>TopMemeVerse</b>
+        <p>Memes, trends and internet culture.</p>
+        <span class="wc-arrow">↗</span>
+      </a>
+      <a class="world-card reveal" style="--i:3" href="https://www.instagram.com/indiareport24hr/" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="wc-logo"><img src="logo-4-indiareport24hr-ig.png" alt="India Report 24HR logo" loading="lazy"></span>
+        <b>IndiaReport24HR</b>
+        <p>News, updates, reports and facts.</p>
+        <span class="wc-arrow">↗</span>
+      </a>
+      <a class="world-card reveal" style="--i:4" href="https://www.instagram.com/ansizopart/" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="wc-logo"><img src="logo-7-ansizopart-ig.png" alt="Ansizopart logo" loading="lazy"></span>
+        <b>AnsizoPart</b>
+        <p>The central creator hub.</p>
+        <span class="wc-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 4 · YOUTUBE WORLD ============ -->
+  <section class="world-section" id="youtube">
+    <div class="world-head reveal">
+      <span class="eyebrow">04 / YOUTUBE WORLD</span>
+      <h2 class="display-lg">YOUTUBE</h2>
+      <p class="sub">Watch. Learn. Discover.</p>
+    </div>
+    <div class="screen-stage">
+      <a class="yt-screen reveal" style="--z:40px" href="https://www.youtube.com/@learnwithansizo" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="yt-logo"><img src="logo-5-learnwithansizo-yt.png" alt="Learn With Ansizo logo" loading="lazy"></span>
+        <b>Learn With Ansizo</b>
+        <span class="yt-cta">EXPLORE CHANNEL ↗</span>
+      </a>
+      <a class="yt-screen reveal" style="--z:-30px" href="https://www.youtube.com/@EXPLORETOPMUSICS" target="_blank" rel="noopener" data-cursor="Open">
+        <span class="yt-logo"><img src="logo-6-exploretopmusics-yt.png" alt="Explore Top Musics YouTube logo" loading="lazy"></span>
+        <b>ExploreTopMusics</b>
+        <span class="yt-cta">EXPLORE CHANNEL ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 5 · FACEBOOK WORLD ============ -->
+  <section class="world-section" id="facebook">
+    <div class="world-head reveal">
+      <span class="eyebrow">05 / FACEBOOK WORLD</span>
+      <h2 class="display-lg">FACEBOOK</h2>
+    </div>
+    <a class="fb-portal reveal" href="https://www.facebook.com/profile.php?id=61593069713479" target="_blank" rel="noopener" data-cursor="Open">
+      <span class="fb-logo"><img src="logo-8-ansizopart-fb.png" alt="Ansizopart Facebook logo" loading="lazy"></span>
+      <b>AnsizoPart</b>
+      <span class="fb-sub">CONNECT · FOLLOW</span>
+      <span class="fb-cta">VISIT FACEBOOK ↗</span>
+    </a>
+  </section>
+
+  <!-- ============ 6 · FEATURED WORLDS ============ -->
+  <section class="world-section" id="worlds">
+    <div class="world-head reveal">
+      <span class="eyebrow">06 / THE ECOSYSTEM</span>
+      <h2 class="display-lg">WHAT I CREATE</h2>
+    </div>
+    <div class="worlds-grid">
+      <div class="world-tile reveal" data-motif="music">
+        <span class="wt-motif" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <b>Music</b>
+        <p>ExploreTopMusics · FindUnexpectedSongs</p>
+      </div>
+      <div class="world-tile reveal" data-motif="memes">
+        <span class="wt-motif" aria-hidden="true">☻</span>
+        <b>Memes</b>
+        <p>TopMemeVerse</p>
+      </div>
+      <div class="world-tile reveal" data-motif="news">
+        <span class="wt-motif" aria-hidden="true"><i></i><i></i><i></i></span>
+        <b>News</b>
+        <p>IndiaReport24HR</p>
+      </div>
+      <div class="world-tile reveal" data-motif="learning">
+        <span class="wt-motif" aria-hidden="true">◇</span>
+        <b>Learning</b>
+        <p>Learn With Ansizo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7 · CREATOR ============ -->
+  <section class="creator-section" id="creator">
+    <div class="creator-char reveal" id="creatorChar">
+      <img src="logo-5-learnwithansizo-yt.png" alt="Ansizo, the creator" loading="lazy">
+    </div>
+    <div class="creator-copy reveal">
+      <span class="eyebrow">07 / THE CREATOR</span>
+      <h2 class="display-lg">ANSIZO</h2>
+      <p class="sub">CREATOR · BUILDER · EXPLORER</p>
+      <p class="lede-sm">Creating things across different digital worlds.</p>
+    </div>
+  </section>
+
+  <!-- ============ 8 · CONTACT ============ -->
+  <section class="contact-section" id="contact">
+    <div class="world-head reveal">
+      <span class="eyebrow">08 / COLLABORATE</span>
+      <h2 class="display-lg">HAVE AN IDEA?</h2>
+      <p class="sub">Let's create something great. Have a project, collaboration or idea? Connect with AnsizoPart.</p>
+    </div>
+    <div class="contact-cards">
+      <a class="contact-card reveal" href="https://www.instagram.com/ansizopart/" target="_blank" rel="noopener" data-cursor="Open">
+        <span>INSTAGRAM</span>
+        <b>@ansizopart <i>↗</i></b>
+      </a>
+      <a class="contact-card reveal" href="mailto:ansizopart@gmail.com" data-cursor="Email">
+        <span>EMAIL</span>
+        <b>ansizopart@gmail.com <i>↗</i></b>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 9+10 · RETURN TO UNIVERSE + FINAL SCENE ============ -->
+  <section class="pin-block final-pin" id="final">
+    <div class="pin-inner">
+      <span class="eyebrow">09 / THE NETWORK REUNITES</span>
+      <h2 class="huge">ANSIZOPART</h2>
+      <p class="lede">Everything I create. One place.</p>
+      <p class="final-platforms">Instagram · YouTube · Facebook</p>
+      <p class="copyright">© 2026 ANSIZOPART</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
