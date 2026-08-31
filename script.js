@@ -1,6 +1,45 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = () => window.innerWidth < 760;
 
+/* ===================================================================
+   LENIS — buttery smooth scroll (real scrollY, keeps position:sticky
+   working, so the pinned intro/universe/final sections still pin correctly)
+   =================================================================== */
+let lenis = null;
+if (!prefersReducedMotion && window.Lenis) {
+  lenis = new Lenis({
+    duration: 1.15,
+    easing: (t) => 1 - Math.pow(1 - t, 4), // easeOutQuart — smooth, no overshoot
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.15,
+  });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // scroll progress bar
+  const progressBar = document.getElementById('scrollProgressBar');
+  lenis.on('scroll', ({ scroll, limit }) => {
+    if (progressBar && limit > 0) {
+      progressBar.style.transform = `scaleX(${scroll / limit})`;
+    }
+  });
+
+  // route in-page anchor links (nav + menu) through Lenis for consistent easing
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { duration: 1.3, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    });
+  });
+}
+
 /* ---- opening animation: fade out after the sequence completes ---- */
 const preloader = document.getElementById('preloader');
 if (preloader) {
@@ -140,9 +179,11 @@ function animate() {
     }
     targetAzimuth = baseTarget;
     targetRadius = baseRadius;
-    currentAzimuth += (targetAzimuth - currentAzimuth) * 0.02;
-    currentRadius += (targetRadius - currentRadius) * 0.03;
-    convergeCurrent += (convergeTarget - convergeCurrent) * 0.03;
+    // slightly softer, slightly quicker-settling lerp so world-to-world
+    // travel feels more like a deliberate glide than a slow drag
+    currentAzimuth += (targetAzimuth - currentAzimuth) * 0.035;
+    currentRadius += (targetRadius - currentRadius) * 0.045;
+    convergeCurrent += (convergeTarget - convergeCurrent) * 0.04;
 
     camera.position.x = Math.sin(currentAzimuth) * currentRadius;
     camera.position.z = Math.cos(currentAzimuth) * currentRadius;
@@ -248,8 +289,9 @@ if (!prefersReducedMotion && window.matchMedia('(hover:hover)').matches) {
     cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%,-50%)`;
   });
   function animateRing() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
+    // softer follow (was .18) — reads as a trailing ring rather than snapping to the dot
+    ringX += (mouseX - ringX) * 0.14;
+    ringY += (mouseY - ringY) * 0.14;
     cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%,-50%)`;
     requestAnimationFrame(animateRing);
   }
